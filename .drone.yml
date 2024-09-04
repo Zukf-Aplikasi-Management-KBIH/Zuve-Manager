@@ -16,6 +16,8 @@ steps:
   - name: run-changed-services
     image: docker
     commands:
+      - pwd
+      - ls -l
       - chmod +x ./composer.sh
       - ./composer.sh
     when:
