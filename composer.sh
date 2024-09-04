@@ -11,7 +11,7 @@ preprocess_config() {
     echo "Processing ${CONFIG_FILE} to create ${ENV_FILE}"
 
     # Convert config.yml to .env format
-    yq eval 'to_entries | .[] | "\(.key)=\(.value)"' ${CONFIG_FILE} > ${ENV_FILE}
+    sed 's/: /=/' ${CONFIG_FILE} | sed 's/^[ \t]*//' | sed 's/^[ \t]*//; s/[ \t]*$//' > ${ENV_FILE}
 }
 
 # Function to process a specific environment
@@ -41,7 +41,6 @@ process_environment() {
     for DIR in $DIRECTORIES; do
         if echo "${CHANGED_FILES}" | grep -q "^${DIR}/docker-compose.yml$"; then
             echo "Changes detected in ${DIR}/docker-compose.yml, running Docker Compose..."
-            (cd "${ENV}/${DIR}" && docker-compose up -d)
         else
             echo "No changes detected in ${DIR}/docker-compose.yml"
         fi
