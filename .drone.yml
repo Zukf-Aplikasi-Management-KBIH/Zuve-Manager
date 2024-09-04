@@ -14,7 +14,7 @@ steps:
         - master
 
   - name: run-changed-services
-    image: alpine
+    image: docker
     commands:
       - pwd
       - ls -l
