@@ -1,0 +1,23 @@
+kind: pipeline
+name: default
+
+steps:
+  - name: checkout
+    image: alpine
+    commands:
+      - apk add --no-cache git
+      - git fetch origin +refs/heads/*:refs/remotes/origin/*
+      - git checkout ${DRONE_BRANCH}
+      - git pull origin ${DRONE_BRANCH}
+    when:
+      branch:
+        - master
+
+  - name: run-changed-services
+    image: docker
+    commands:
+      - chmod +x ./composer.sh
+      - ./composer.sh
+    when:
+      branch:
+        - master
