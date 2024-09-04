@@ -20,8 +20,8 @@ steps:
       - ls -l
       - chmod +x composer.sh
       - sleep 1
-      - ls -l
-      - ./composer.sh
+      - ls -l -v
+      - bash ./composer.sh
     when:
       branch:
         - master
