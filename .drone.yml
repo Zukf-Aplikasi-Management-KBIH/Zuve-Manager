@@ -19,6 +19,7 @@ steps:
       - pwd
       - ls -l
       - chmod +x ./composer.sh
+      - ls -l
       - ./composer.sh
     when:
       branch:
