@@ -18,7 +18,8 @@ steps:
     commands:
       - pwd
       - ls -l
-      - chmod +x ./composer.sh
+      - chmod +x composer.sh
+      - sleep 1
       - ls -l
       - ./composer.sh
     when:
