@@ -21,7 +21,7 @@ steps:
       - chmod +x composer.sh
       - sleep 1
       - ls -l -v
-      - bash ./composer.sh
+      - ./composer.sh
     when:
       branch:
         - master
