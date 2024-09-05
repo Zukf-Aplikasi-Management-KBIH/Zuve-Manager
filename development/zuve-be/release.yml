@@ -4,8 +4,8 @@ services:
     container_name: zuve-be
     networks:
       - internal-ring
-    env_file:
-      - .env
+    volumes:
+      - .env/.env
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.zuve-be.rule=Host(`zuve-be.c1.apps.zukff.com`)"
