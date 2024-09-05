@@ -6,16 +6,23 @@ ENVIRONMENTS="development production"
 AES_KEY="0123456789123456"
 
 decrypt_secret() {
-  local iv=$1
-  local encrypted_value=$2
+  iv=$1
+  encrypted_value=$2
 
-  # Decode the base64-encoded encrypted value
   echo "Decrypting secret..."
 
-  # Decrypt using OpenSSL with AES-128-CBC (adjust if using AES-256 or another cipher)
-  decrypted_value=$(echo "${encrypted_value}" | base64 -d | openssl enc -aes-128-cbc -d -K "${AES_KEY}" -iv "${iv}")
+  # Base64 decode the encrypted value
+  base64_decoded=$(echo "${encrypted_value}" | base64 -d)
 
-  echo "Decrypted value: ${decrypted_value}"
+  # Decrypt using OpenSSL with AES-128-CBC and the provided IV and AES key
+  decrypted_value=$(echo "${base64_decoded}" | openssl enc -aes-128-cbc -d -K "${AES_KEY}" -iv "${iv}" 2>/dev/null)
+
+  if [ $? -ne 0 ]; then
+    echo "Error: Failed to decrypt the secret. Please check the key, IV, or encrypted data."
+    exit 1
+  fi
+
+  echo "${decrypted_value}"
 }
 
 process_secrets_from_file() {
