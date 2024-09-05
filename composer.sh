@@ -17,28 +17,30 @@ decrypt_secret() {
 
   echo "Decrypted value: ${decrypted_value}"
 }
+
 process_secrets_from_file() {
-  local secrets_file=$1
-  local env_file=$2
+  secrets_file=$1
+  env_file=$2
 
   echo "Processing secrets from ${secrets_file}"
 
-  # Read each line in secret.yml
+  # Read each line in secret.yml and process it using sed
   while IFS= read -r line; do
-    # Match lines that contain encrypted secrets (pattern: SECRET_NAME.X=ENC[IV:...;V:...])
-    secret_name="${BASH_REMATCH[1]}_${BASH_REMATCH[2]}"   # Form key as SECRET_NAME_X
-    iv="${BASH_REMATCH[3]}"                               # IV part
-    encrypted_value="${BASH_REMATCH[4]}"                  # Encrypted value part
+    # Use sed to match lines that contain encrypted secrets (pattern: SECRET_NAME.X=ENC[IV:...;V:...])
+    if echo "$line" | grep -q 'ENC\[IV:'; then
+      secret_name=$(echo "$line" | sed -n 's/^\([A-Za-z_]*\)\.\([A-Za-z_]*\)=ENC\[IV:\(.*\);V:\(.*\)\]$/\1_\2/p')
+      iv=$(echo "$line" | sed -n 's/.*IV:\(.*\);V:.*$/\1/p')
+      encrypted_value=$(echo "$line" | sed -n 's/.*V:\(.*\)\]$/\1/p')
 
-    # Decrypt the secret
-    decrypted_value=$(decrypt_secret "${iv}" "${encrypted_value}")
+      # Decrypt the secret
+      decrypted_value=$(decrypt_secret "${iv}" "${encrypted_value}")
 
-    # Append decrypted value to the .env file
-    echo "${secret_name}=${decrypted_value}" >> "${env_file}"
-    echo "Appended ${secret_name} to ${env_file}"
+      # Append decrypted value to the .env file
+      echo "${secret_name}=${decrypted_value}" >> "${env_file}"
+      echo "Appended ${secret_name} to ${env_file}"
+    fi
   done < "${secrets_file}"
 }
-
 
 # Function to process a specific environment
 process_environment() {
