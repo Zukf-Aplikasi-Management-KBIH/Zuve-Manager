@@ -25,7 +25,7 @@ process_environment() {
           echo "Changes detected in ${DIR}/release.yml, running Docker Compose..."
 
           CONFIG_FILE="${ENV}/${DIR}/config.yml"
-          ENV_FILE="/deploy/env/${ENV}/${DIR}/.env"
+          ENV_FILE="${ENV}/${DIR}/.env"
 
           echo "Processing ${CONFIG_FILE} to create ${ENV_FILE}"
 
@@ -42,7 +42,7 @@ process_environment() {
 
           echo "List of Files before running"
           ls -la "${ENV}/${DIR}"
-
+          cp "${ENV_FILE}" "/deploy/env/${ENV_FILE}"
           docker-compose -f "${ENV}/${DIR}/release.yml" down
           docker-compose -f "${ENV}/${DIR}/release.yml" up --build -d
         else
