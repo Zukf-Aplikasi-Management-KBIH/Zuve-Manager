@@ -64,7 +64,6 @@ process_secrets_from_file() {
       # Append decrypted value to the .env file
       echo "${secret_name}=${decrypted_value}" >> "${env_file}"
       echo "Appended ${secret_name} to ${env_file}"
-      fi
     fi
   done < "${secrets_file}"
 }
