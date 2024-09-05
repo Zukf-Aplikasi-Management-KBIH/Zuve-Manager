@@ -54,7 +54,8 @@ process_environment() {
           echo "List of Files before running"
           ls -la "${ENV}/${DIR}"
 
-          docker-compose -f "${ENV}/${DIR}/release.yml" up -d
+          docker-compose -f "${ENV}/${DIR}/release.yml" down
+          docker-compose -f "${ENV}/${DIR}/release.yml" up --build -d
         else
             echo "No changes detected in ${DIR}/release.yml or ${DIR}/config.yml"
         fi
