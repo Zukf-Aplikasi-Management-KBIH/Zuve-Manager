@@ -4,18 +4,23 @@
 ENVIRONMENTS="development production"
 
 AES_KEY="0123456789123456"
+
 decrypt_secret() {
   local iv=$1
   local encrypted_value=$2
 
-  echo "Decrypting secret..."
+  echo "Decrypting secret with IV: ${iv}"
 
-  # Create a temporary file to store the base64-decoded data
+  # Create temporary files
   temp_base64_decoded=$(mktemp)
   temp_decrypted_value=$(mktemp)
 
   # Base64 decode the encrypted value and store it in a temporary file
   echo "${encrypted_value}" | base64 -d > "${temp_base64_decoded}"
+
+  # Print base64-decoded content for debugging
+  echo "Base64 decoded content:"
+  cat "${temp_base64_decoded}"
 
   # Decrypt using OpenSSL with AES-128-CBC and the provided IV and AES key
   openssl enc -aes-128-cbc -d -K "${AES_KEY}" -iv "${iv}" -in "${temp_base64_decoded}" -out "${temp_decrypted_value}" 2>/dev/null
@@ -25,6 +30,10 @@ decrypt_secret() {
     rm -f "${temp_base64_decoded}" "${temp_decrypted_value}"
     return 1
   fi
+
+  # Print decrypted content for debugging
+  echo "Decrypted content:"
+  cat "${temp_decrypted_value}"
 
   # Read the decrypted value
   decrypted_value=$(cat "${temp_decrypted_value}")
@@ -36,8 +45,8 @@ decrypt_secret() {
 }
 
 process_secrets_from_file() {
-  secrets_file=$1
-  env_file=$2
+  local secrets_file=$1
+  local env_file=$2
 
   echo "Processing secrets from ${secrets_file}"
 
@@ -46,11 +55,17 @@ process_secrets_from_file() {
     if [ -z "$line" ]; then
       continue
     fi
+
     # Use sed to match lines that contain encrypted secrets (pattern: SECRET_NAME.X=ENC[IV:...;V:...])
     if echo "$line" | grep -q 'ENC\[IV:'; then
       secret_name=$(echo "$line" | sed -n 's/^\([A-Za-z_]*\)\.\([A-Za-z_]*\)=ENC\[IV:\(.*\);V:\(.*\)\]$/\1_\2/p')
       iv=$(echo "$line" | sed -n 's/.*IV:\(.*\);V:.*$/\1/p')
       encrypted_value=$(echo "$line" | sed -n 's/.*V:\(.*\)\]$/\1/p')
+
+      # Debugging output
+      echo "Secret name: ${secret_name}"
+      echo "IV: ${iv}"
+      echo "Encrypted value: ${encrypted_value}"
 
       # Decrypt the secret
       decrypted_value=$(decrypt_secret "${iv}" "${encrypted_value}")
@@ -60,13 +75,12 @@ process_secrets_from_file() {
         echo "${secret_name}=${decrypted_value}" >> "${env_file}"
         echo "Appended ${secret_name} to ${env_file}"
       else
-        echo "Failed Append ${secret_name} to ${env_file}"
+        echo "Failed to append ${secret_name} to ${env_file}"
       fi
     fi
   done < "${secrets_file}"
 }
 
-# Function to process a specific environment
 process_environment() {
     ENV=$1
     echo "Processing environment: ${ENV}"
