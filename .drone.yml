@@ -18,6 +18,7 @@ steps:
         path: /deploy/env
     privileged: true
     commands:
+      - openssl version
       - echo "$PASSWORD" | docker login docker-reg.c1.zukff.com --username "$USERNAME" --password-stdin
       - chmod +x composer.sh
       - export SECRET_PATH="$SECRET_PATH"

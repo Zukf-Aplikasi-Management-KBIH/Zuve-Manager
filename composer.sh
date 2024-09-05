@@ -43,6 +43,9 @@ process_secrets_from_file() {
 
   # Read each line in secret.yml and process it using sed
   while IFS= read -r line; do
+    if [ -z "$line" ]; then
+      continue
+    fi
     # Use sed to match lines that contain encrypted secrets (pattern: SECRET_NAME.X=ENC[IV:...;V:...])
     if echo "$line" | grep -q 'ENC\[IV:'; then
       secret_name=$(echo "$line" | sed -n 's/^\([A-Za-z_]*\)\.\([A-Za-z_]*\)=ENC\[IV:\(.*\);V:\(.*\)\]$/\1_\2/p')
