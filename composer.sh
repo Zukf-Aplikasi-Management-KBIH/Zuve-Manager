@@ -17,19 +17,16 @@ decrypt_secret() {
   echo "${encrypted_value}" | base64 -d > "${temp_base64_decoded}"
 
   # Decrypt using OpenSSL with AES-128-CBC and the provided IV and AES key
-  openssl enc -aes-128-cbc -d -K "${AES_KEY}" -iv "${iv}" -in "${temp_base64_decoded}" -out "${temp_decrypted_value}" 2>/tmp/openssl_error.log
+  openssl enc -aes-128-cbc -d -K "${AES_KEY}" -iv "${iv}" -in "${temp_base64_decoded}" -out "${temp_decrypted_v>
 
   if [ $? -ne 0 ]; then
-    echo "Error: Failed to decrypt the secret. Check /tmp/openssl_error.log for details."
+    echo "Error: Failed to decrypt the secret. Please check the key, IV, or encrypted data."
     rm -f "${temp_base64_decoded}" "${temp_decrypted_value}"
     return 1
   fi
 
   # Print decrypted content for debugging
-  cat "${temp_decrypted_value}"
-
-  # Read the decrypted value and ensure proper formatting
-  decrypted_value=$(cat "${temp_decrypted_value}" | tr -d '\n')
+   cat "${temp_decrypted_value}"
 
   # Clean up temporary files
   rm -f "${temp_base64_decoded}" "${temp_decrypted_value}"
@@ -49,8 +46,7 @@ process_secrets_from_file() {
 
     # Use sed to match lines that contain encrypted secrets (pattern: SECRET_NAME.X=ENC[IV:...;V:...])
     if echo "$line" | grep -q 'ENC\[IV:'; then
-      secret_name=$(echo "$line" | sed -n 's/^\([A-Za-z_]*\)\.\([A-Za-z_]*\)=ENC\[IV:\(.*\);V:\(.*\)\]$/\1_\2/p')
-      iv=$(echo "$line" | sed -n 's/.*IV:\(.*\);V:.*$/\1/p')
+      secret_name=$(echo "$line" | sed -n 's/^\([A-Za-z_]*\)\.\([A-Za-z_]*\)=ENC\[IV:\(.*\);V:\(.*\)\]$/\1_\2/p>      iv=$(echo "$line" | sed -n 's/.*IV:\(.*\);V:.*$/\1/p')
       encrypted_value=$(echo "$line" | sed -n 's/.*V:\(.*\)\]$/\1/p')
 
       # Debugging output
