@@ -13,6 +13,7 @@ preprocess_config() {
     # Convert config.yml to .env format
     touch ${ENV_FILE}
     cat ${CONFIG_FILE} ${ENV_FILE}
+    file ${ENV_FILE}
     chmod 644 ${ENV_FILE}
 }
 
