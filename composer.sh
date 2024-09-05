@@ -25,7 +25,7 @@ process_environment() {
           echo "Changes detected in ${DIR}/release.yml, running Docker Compose..."
 
           CONFIG_FILE="${ENV}/${DIR}/config.yml"
-          ENV_FILE="${ENV}/${DIR}/.env"
+          ENV_FILE="/deploy/env/${ENV}/${DIR}/.env"
 
           echo "Processing ${CONFIG_FILE} to create ${ENV_FILE}"
 
