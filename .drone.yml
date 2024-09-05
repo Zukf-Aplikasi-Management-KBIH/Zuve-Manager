@@ -15,6 +15,7 @@ steps:
 
   - name: run-changed-services
     image: docker
+    privileged: true
     commands:
       - pwd
       - ls -l

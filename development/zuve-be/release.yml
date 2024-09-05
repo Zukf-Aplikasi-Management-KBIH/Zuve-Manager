@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   zuve-be:
     image: docker-reg.c1.zukff.com/zuve/zuve-be:c1886f808c20b95eb799b790cd2ad1758701cfc6-28
