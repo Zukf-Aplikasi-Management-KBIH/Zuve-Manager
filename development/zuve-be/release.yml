@@ -6,7 +6,7 @@ services:
     networks:
       - internal-ring
     volumes:
-      - ./.env:/app/.env
+      - ./config.yml:/app/.env
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.zuve-be.rule=Host(`zuve-be.c1.apps.zukff.com`)"
