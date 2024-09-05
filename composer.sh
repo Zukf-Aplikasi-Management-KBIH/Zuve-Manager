@@ -14,8 +14,7 @@ preprocess_config() {
     touch "${ENV_FILE}"
     cat "${CONFIG_FILE}" > "${ENV_FILE}"
     sleep 1
-    file "${ENV_FILE}"
-    chmod 644 "${ENV_FILE}"
+    echo "cat ${ENV_FILE}"
 }
 
 # Function to process a specific environment
@@ -42,10 +41,17 @@ process_environment() {
           CONFIG_FILE="${ENV}/${DIR}/config.yml"
           ENV_FILE="${ENV}/${DIR}/.env"
 
-          preprocess_config "${CONFIG_FILE}" "${ENV_FILE}"
+#          preprocess_config "${CONFIG_FILE}" "${ENV_FILE}"
+
+          echo "Processing ${CONFIG_FILE} to create ${ENV_FILE}"
+
+          # Convert config.yml to .env format
+          touch "${ENV_FILE}"
+          cat "${CONFIG_FILE}" > "${ENV_FILE}"
+          sleep 1
+          echo "cat ${ENV_FILE}"
 
           echo "List of Files before running"
-
           ls -la "${ENV}/${DIR}"
 
           docker-compose -f "${ENV}/${DIR}/release.yml" up -d
