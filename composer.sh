@@ -9,18 +9,12 @@ decrypt_secret() {
   local iv=$1
   local encrypted_value=$2
 
-  echo "Decrypting secret with IV: ${iv}"
-
   # Create temporary files
   temp_base64_decoded=$(mktemp)
   temp_decrypted_value=$(mktemp)
 
   # Base64 decode the encrypted value and store it in a temporary file
   echo "${encrypted_value}" | base64 -d > "${temp_base64_decoded}"
-
-  # Print base64-decoded content for debugging
-  echo "Base64 decoded content:"
-  cat "${temp_base64_decoded}"
 
   # Decrypt using OpenSSL with AES-128-CBC and the provided IV and AES key
   openssl enc -aes-128-cbc -d -K "${AES_KEY}" -iv "${iv}" -in "${temp_base64_decoded}" -out "${temp_decrypted_value}" 2>/tmp/openssl_error.log
@@ -32,7 +26,6 @@ decrypt_secret() {
   fi
 
   # Print decrypted content for debugging
-  echo "Decrypted content:"
   cat "${temp_decrypted_value}"
 
   # Read the decrypted value and ensure proper formatting
@@ -40,8 +33,6 @@ decrypt_secret() {
 
   # Clean up temporary files
   rm -f "${temp_base64_decoded}" "${temp_decrypted_value}"
-
-  echo "${decrypted_value}"
 }
 
 process_secrets_from_file() {
