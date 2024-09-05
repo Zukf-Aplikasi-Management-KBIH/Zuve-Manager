@@ -23,10 +23,13 @@ process_environment() {
     BASE_DIR="${ENV}/"
     # Get the list of service directories in the environment
     DIRECTORIES=$(find ${BASE_DIR} -maxdepth 1 -mindepth 1 -type d -exec basename {} \;)
+    echo "DIRECTORIES:"
+    echo "${CHANGED_FILES}"
 
     # Get the list of changed release.yml files from the previous commit
     CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD | grep "${BASE_DIR}release.yml" | sed "s|^${BASE_DIR}||" | sort -u)
-    echo "Changes: \n${CHANGED_FILES}"
+    echo "CHANGED_FILES:"
+    echo "${CHANGED_FILES}"
 
     # Iterate through the directories and preprocess config.yml and create .env
     for DIR in $DIRECTORIES; do
