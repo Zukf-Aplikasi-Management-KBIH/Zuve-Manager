@@ -1,5 +1,5 @@
 services:
-  #######
+  ######
   zuve-be:
     image: docker-reg.c1.zukff.com/zuve/zuve-be:9ce5fec37d54b3a4127c3c21fd1eee530c4fd531-31
     container_name: zuve-be

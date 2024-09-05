@@ -44,7 +44,7 @@ process_environment() {
           ls -la "${ENV}/${DIR}"
 #          cp "${ENV_FILE}" "/root/drone/deploy/e/${ENV_FILE}"
 
-          mkdir "/deploy/env/${ENV}/${DIR}"
+          mkdir -p "/deploy/env/${ENV}/${DIR}"
           cp "${ENV_FILE}" "/deploy/env/${ENV_FILE}"
 
           docker-compose -f "${ENV}/${DIR}/release.yml" down
