@@ -26,18 +26,16 @@ process_secrets_from_file() {
   # Read each line in secret.yml
   while IFS= read -r line; do
     # Match lines that contain encrypted secrets (pattern: SECRET_NAME.X=ENC[IV:...;V:...])
-    if [[ "$line" =~ ^([A-Za-z_]+)\.([A-Za-z_]+)=ENC\[IV:([^;]+);V:([^\]]+)\]$ ]]; then
-      secret_name="${BASH_REMATCH[1]}_${BASH_REMATCH[2]}"   # Form key as SECRET_NAME_X
-      iv="${BASH_REMATCH[3]}"                               # IV part
-      encrypted_value="${BASH_REMATCH[4]}"                  # Encrypted value part
+    secret_name="${BASH_REMATCH[1]}_${BASH_REMATCH[2]}"   # Form key as SECRET_NAME_X
+    iv="${BASH_REMATCH[3]}"                               # IV part
+    encrypted_value="${BASH_REMATCH[4]}"                  # Encrypted value part
 
-      # Decrypt the secret
-      decrypted_value=$(decrypt_secret "${iv}" "${encrypted_value}")
+    # Decrypt the secret
+    decrypted_value=$(decrypt_secret "${iv}" "${encrypted_value}")
 
-      # Append decrypted value to the .env file
-      echo "${secret_name}=${decrypted_value}" >> "${env_file}"
-      echo "Appended ${secret_name} to ${env_file}"
-    fi
+    # Append decrypted value to the .env file
+    echo "${secret_name}=${decrypted_value}" >> "${env_file}"
+    echo "Appended ${secret_name} to ${env_file}"
   done < "${secrets_file}"
 }
 
