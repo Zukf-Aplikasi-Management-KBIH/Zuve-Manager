@@ -17,6 +17,8 @@ decrypt_secret() {
   # Decrypt using OpenSSL with AES-128-CBC and the provided IV and AES key
   decrypted_value=$(echo "${base64_decoded}" | openssl enc -aes-128-cbc -d -K "${AES_KEY}" -iv "${iv}" 2>/dev/null)
 
+  echo "Decrypt: ${decrypted_value}"
+
   if [ $? -ne 0 ]; then
     echo "Error: Failed to decrypt the secret. Please check the key, IV, or encrypted data."
     return 1
