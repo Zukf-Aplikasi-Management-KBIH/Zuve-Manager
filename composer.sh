@@ -11,7 +11,7 @@ preprocess_config() {
     echo "Processing ${CONFIG_FILE} to create ${ENV_FILE}"
 
     # Convert config.yml to .env format
-    cp ${CONFIG_FILE} .env
+    cp ${CONFIG_FILE} ${ENV_FILE}
 }
 
 # Function to process a specific environment
@@ -34,12 +34,12 @@ process_environment() {
     for DIR in $DIRECTORIES; do
         if echo "${CHANGED_FILES}" | grep -qE "^${DIR}/(release.yml|config.yml)$"; then
           echo "Changes detected in ${DIR}/release.yml, running Docker Compose..."
-          if [ -f "${ENV}/${DIR}/config.yml" ]; then
-            CONFIG_FILE="${ENV}/${DIR}/config.yml"
-            ENV_FILE="${ENV}/${DIR}/.env"
 
-            preprocess_config "${CONFIG_FILE}" "${ENV_FILE}"
-          fi
+          CONFIG_FILE="${ENV}/${DIR}/config.yml"
+          ENV_FILE="${ENV}/${DIR}/.env"
+
+          preprocess_config "${CONFIG_FILE}" "${ENV_FILE}"
+
 
           if [ -f "${ENV}/${DIR}/release.yml" ]; then
             docker-compose -f "${ENV}/${DIR}/release.yml" up -d
