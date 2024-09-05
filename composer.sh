@@ -49,7 +49,7 @@ process_environment() {
           touch "${ENV_FILE}"
           cat "${CONFIG_FILE}" > "${ENV_FILE}"
           sleep 1
-          echo "cat ${ENV_FILE}"
+          cat "${ENV_FILE}"
 
           echo "List of Files before running"
           ls -la "${ENV}/${DIR}"
