@@ -11,8 +11,8 @@ preprocess_config() {
     echo "Processing ${CONFIG_FILE} to create ${ENV_FILE}"
 
     # Convert config.yml to .env format
-    cp ${CONFIG_FILE} ${ENV_FILE}
-    file ${ENV_FILE}
+    touch ${ENV_FILE}
+    cat ${CONFIG_FILE} ${ENV_FILE}
     chmod 644 ${ENV_FILE}
 }
 
@@ -43,6 +43,7 @@ process_environment() {
           preprocess_config "${CONFIG_FILE}" "${ENV_FILE}"
 
           echo "List of Files before running"
+
           ls -la "${ENV}/${DIR}"
 
           docker-compose -f "${ENV}/${DIR}/release.yml" up -d
