@@ -11,10 +11,11 @@ preprocess_config() {
     echo "Processing ${CONFIG_FILE} to create ${ENV_FILE}"
 
     # Convert config.yml to .env format
-    touch ${ENV_FILE}
-    cat ${CONFIG_FILE} ${ENV_FILE}
-    file ${ENV_FILE}
-    chmod 644 ${ENV_FILE}
+    touch "${ENV_FILE}"
+    cat "${CONFIG_FILE}" > "${ENV_FILE}"
+    sleep 1
+    file "${ENV_FILE}"
+    chmod 644 "${ENV_FILE}"
 }
 
 # Function to process a specific environment
