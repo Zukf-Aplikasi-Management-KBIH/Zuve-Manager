@@ -6,7 +6,7 @@ services:
     networks:
       - internal-ring
     volumes:
-      - /root/drone/deploy/e/development/zuve-be/.env:/app/.env
+      - ${SECRET_PATH}/development/zuve-be/.env:/app/.env
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.zuve-be.rule=Host(`zuve-be.c1.apps.zukff.com`)"

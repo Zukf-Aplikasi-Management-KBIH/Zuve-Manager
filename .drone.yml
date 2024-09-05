@@ -20,6 +20,8 @@ steps:
         from_secret: docker_username
       PASSWORD:
         from_secret: docker_password
+      SECRET_PATH:
+        from_secret: secret_path
     volumes:
       - name: dockersock
         path: /var/run/docker.sock
@@ -29,6 +31,7 @@ steps:
     commands:
       - echo "$PASSWORD" | docker login docker-reg.c1.zukff.com --username "$USERNAME" --password-stdin
       - chmod +x composer.sh
+      - export SECRET_PATH="$SECRET_PATH"
       - sleep 1
       - sh ./composer.sh
     when:
@@ -46,3 +49,4 @@ volumes:
 secrets:
   - name: docker_username
   - name: docker_password
+  - name: secret_path
