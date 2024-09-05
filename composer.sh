@@ -3,7 +3,7 @@
 # Define environment directories
 ENVIRONMENTS="development production"
 
-AES_KEY="0123456789123456"
+AES_KEY="${ENV_SECRET}"
 
 decrypt_secret() {
   local iv=$1
@@ -74,7 +74,7 @@ process_environment() {
     DIRECTORIES=$(find ${BASE_DIR} -maxdepth 1 -mindepth 1 -type d -exec basename {} \;)
 
     # Get the list of changed release.yml files from the previous commit
-    CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD | grep "^${BASE_DIR}.*release.yml$" | sed "s|^${BASE_DIR}||" | sort -u)
+    CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD | grep -E "^${BASE_DIR}.*(release.yml|config.yml|secret.yml)$" | sed "s|^${BASE_DIR}||" | sort -u)
     echo "CHANGED_FILES:"
     echo "${CHANGED_FILES}"
 

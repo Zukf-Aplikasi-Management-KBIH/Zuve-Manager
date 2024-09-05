@@ -11,6 +11,8 @@ steps:
         from_secret: docker_password
       SECRET_PATH:
         from_secret: secret_path
+      ENV_SECRET:
+        from_secret: env_secret
     volumes:
       - name: dockersock
         path: /var/run/docker.sock
@@ -40,3 +42,4 @@ secrets:
   - name: docker_username
   - name: docker_password
   - name: secret_path
+  - name: env_secret
