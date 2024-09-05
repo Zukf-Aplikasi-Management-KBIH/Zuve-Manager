@@ -2,6 +2,11 @@ kind: pipeline
 name: default
 
 steps:
+  - name: authenticate-docker
+    image: docker:latest
+    commands:
+      - echo "$docker_password" | docker login docker-reg.c1.zukff.com -u "$docker_username" --password-stdin
+
   - name: checkout
     image: alpine
     commands:
@@ -34,3 +39,7 @@ volumes:
   - name: dockersock
     host:
       path: /var/run/docker.sock
+
+secrets:
+  - name: docker_username
+  - name: docker_password
