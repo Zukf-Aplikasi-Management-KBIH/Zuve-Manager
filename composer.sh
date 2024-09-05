@@ -46,6 +46,8 @@ process_secrets_from_file() {
         # Append decrypted value to the .env file
         echo "${secret_name}=${decrypted_value}" >> "${env_file}"
         echo "Appended ${secret_name} to ${env_file}"
+      else
+        echo "Failed Append ${secret_name} to ${env_file}"
       fi
     fi
   done < "${secrets_file}"
@@ -90,6 +92,8 @@ process_environment() {
           else
             echo "No ${SECRETS_FILE} found. Skipping secret processing."
           fi
+
+          sleep 1
 
           echo "List of Files before running"
           ls -la "${ENV}/${DIR}"
