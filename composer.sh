@@ -12,6 +12,7 @@ preprocess_config() {
 
     # Convert config.yml to .env format
     cp ${CONFIG_FILE} ${ENV_FILE}
+    file ${ENV_FILE}
     chmod 644 ${ENV_FILE}
 }
 
