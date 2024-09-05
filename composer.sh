@@ -30,9 +30,8 @@ process_environment() {
           echo "Processing ${CONFIG_FILE} to create ${ENV_FILE}"
 
           # Convert config.yml to .env format
-          touch "${ENV_FILE}"
-          cat "${CONFIG_FILE}" > "${ENV_FILE}"
-          sleep 5
+          cp "./${CONFIG_FILE}" "./${ENV_FILE}"
+
           echo "File content:"
           cat "${ENV_FILE}"
 
@@ -43,7 +42,6 @@ process_environment() {
 
           echo "List of Files before running"
           ls -la "${ENV}/${DIR}"
-
 
           docker-compose -f "${ENV}/${DIR}/release.yml" up --build -d
         else
