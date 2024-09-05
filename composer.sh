@@ -19,7 +19,7 @@ decrypt_secret() {
 
   if [ $? -ne 0 ]; then
     echo "Error: Failed to decrypt the secret. Please check the key, IV, or encrypted data."
-    exit 1
+    return 1
   fi
 
   echo "${decrypted_value}"
@@ -42,9 +42,11 @@ process_secrets_from_file() {
       # Decrypt the secret
       decrypted_value=$(decrypt_secret "${iv}" "${encrypted_value}")
 
-      # Append decrypted value to the .env file
-      echo "${secret_name}=${decrypted_value}" >> "${env_file}"
-      echo "Appended ${secret_name} to ${env_file}"
+      if [ $? -eq 0 ]; then
+        # Append decrypted value to the .env file
+        echo "${secret_name}=${decrypted_value}" >> "${env_file}"
+        echo "Appended ${secret_name} to ${env_file}"
+      fi
     fi
   done < "${secrets_file}"
 }
