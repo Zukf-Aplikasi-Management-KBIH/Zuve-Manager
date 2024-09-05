@@ -23,10 +23,10 @@ decrypt_secret() {
   cat "${temp_base64_decoded}"
 
   # Decrypt using OpenSSL with AES-128-CBC and the provided IV and AES key
-  openssl enc -aes-128-cbc -d -K "${AES_KEY}" -iv "${iv}" -in "${temp_base64_decoded}" -out "${temp_decrypted_value}" 2>/dev/null
+  openssl enc -aes-128-cbc -d -K "${AES_KEY}" -iv "${iv}" -in "${temp_base64_decoded}" -out "${temp_decrypted_value}" 2>/tmp/openssl_error.log
 
   if [ $? -ne 0 ]; then
-    echo "Error: Failed to decrypt the secret. Please check the key, IV, or encrypted data."
+    echo "Error: Failed to decrypt the secret. Check /tmp/openssl_error.log for details."
     rm -f "${temp_base64_decoded}" "${temp_decrypted_value}"
     return 1
   fi
@@ -35,8 +35,8 @@ decrypt_secret() {
   echo "Decrypted content:"
   cat "${temp_decrypted_value}"
 
-  # Read the decrypted value
-  decrypted_value=$(cat "${temp_decrypted_value}")
+  # Read the decrypted value and ensure proper formatting
+  decrypted_value=$(cat "${temp_decrypted_value}" | tr -d '\n')
 
   # Clean up temporary files
   rm -f "${temp_base64_decoded}" "${temp_decrypted_value}"
