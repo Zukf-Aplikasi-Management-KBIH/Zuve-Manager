@@ -4,17 +4,13 @@ name: default
 steps:
   - name: authenticate-docker
     image: docker:latest
-    environment:
-      USERNAME:
-        from_secret: docker_username
-      PASSWORD:
-        from_secret: docker_password
+
     volumes:
       - name: dockersock
         path: /var/run/docker.sock
     privileged: true
     commands:
-      - echo "$PASSWORD" | docker login docker-reg.c1.zukff.com --username "$USERNAME" --password-stdin
+
 
   - name: checkout
     image: alpine
@@ -29,16 +25,19 @@ steps:
 
   - name: run-changed-services
     image: docker
+    environment:
+      USERNAME:
+        from_secret: docker_username
+      PASSWORD:
+        from_secret: docker_password
     volumes:
       - name: dockersock
         path: /var/run/docker.sock
     privileged: true
     commands:
-      - pwd
-      - ls -l
+      - echo "$PASSWORD" | docker login docker-reg.c1.zukff.com --username "$USERNAME" --password-stdin
       - chmod +x composer.sh
       - sleep 1
-      - ls -l -v
       - sh ./composer.sh
     when:
       branch:
