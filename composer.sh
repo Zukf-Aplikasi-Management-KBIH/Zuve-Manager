@@ -61,12 +61,9 @@ process_secrets_from_file() {
       # Decrypt the secret
       decrypted_value=$(decrypt_secret "${iv}" "${encrypted_value}")
 
-      if [ $? -eq 0 ]; then
-        # Append decrypted value to the .env file
-        echo "${secret_name}=${decrypted_value}" >> "${env_file}"
-        echo "Appended ${secret_name} to ${env_file}"
-      else
-        echo "Failed to append ${secret_name} to ${env_file}"
+      # Append decrypted value to the .env file
+      echo "${secret_name}=${decrypted_value}" >> "${env_file}"
+      echo "Appended ${secret_name} to ${env_file}"
       fi
     fi
   done < "${secrets_file}"
