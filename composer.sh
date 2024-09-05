@@ -40,6 +40,8 @@ process_environment() {
 
           preprocess_config "${CONFIG_FILE}" "${ENV_FILE}"
 
+          echo "List of Files before running"
+          ls -l
 
           if [ -f "${ENV}/${DIR}/release.yml" ]; then
             docker-compose -f "${ENV}/${DIR}/release.yml" up -d
