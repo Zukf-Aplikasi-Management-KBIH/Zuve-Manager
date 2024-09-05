@@ -26,6 +26,7 @@ process_environment() {
 
     # Get the list of changed release.yml files from the previous commit
     CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD | grep "${BASE_DIR}release.yml" | sed "s|^${BASE_DIR}||" | sort -u)
+    echo "${CHANGED_FILES}"
 
     # Iterate through the directories and preprocess config.yml and create .env
     for DIR in $DIRECTORIES; do
