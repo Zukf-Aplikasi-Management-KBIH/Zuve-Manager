@@ -4,6 +4,10 @@ name: default
 steps:
   - name: authenticate-docker
     image: docker:latest
+    volumes:
+      - name: dockersock
+        path: /var/run/docker.sock
+    privileged: true
     commands:
       - echo "$docker_password" | docker login docker-reg.c1.zukff.com -u "$docker_username" --password-stdin
 
