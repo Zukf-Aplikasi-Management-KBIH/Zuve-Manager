@@ -49,12 +49,18 @@ process_environment() {
           touch "${ENV_FILE}"
           cat "${CONFIG_FILE}" > "${ENV_FILE}"
           sleep 1
+          echo "File content:"
           cat "${ENV_FILE}"
+
+          if [ ! -f "${ENV_FILE}" ]; then
+            echo ".env is not a file. Please create a valid .env file."
+            exit 1
+          fi
 
           echo "List of Files before running"
           ls -la "${ENV}/${DIR}"
 
-          docker-compose -f "${ENV}/${DIR}/release.yml" down
+
           docker-compose -f "${ENV}/${DIR}/release.yml" up --build -d
         else
             echo "No changes detected in ${DIR}/release.yml or ${DIR}/config.yml"
