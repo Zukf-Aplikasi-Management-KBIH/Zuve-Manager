@@ -42,8 +42,10 @@ process_environment() {
 
           echo "List of Files before running"
           ls -la "${ENV}/${DIR}"
-          cp "${ENV_FILE}" "/root/drone/deploy/e/${ENV_FILE}"
-          cp "${ENV_FILE}" "/deploy/env/x/${ENV_FILE}"
+#          cp "${ENV_FILE}" "/root/drone/deploy/e/${ENV_FILE}"
+
+          mkdir "/deploy/env/${ENV}/${DIR}"
+          cp "${ENV_FILE}" "/deploy/env/${ENV_FILE}"
 
           docker-compose -f "${ENV}/${DIR}/release.yml" down
           docker-compose -f "${ENV}/${DIR}/release.yml" up --build -d
