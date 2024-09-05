@@ -4,25 +4,33 @@
 ENVIRONMENTS="development production"
 
 AES_KEY="0123456789123456"
-
 decrypt_secret() {
-  iv=$1
-  encrypted_value=$2
+  local iv=$1
+  local encrypted_value=$2
 
   echo "Decrypting secret..."
 
-  # Base64 decode the encrypted value
-  base64_decoded=$(echo "${encrypted_value}" | base64 -d)
+  # Create a temporary file to store the base64-decoded data
+  temp_base64_decoded=$(mktemp)
+  temp_decrypted_value=$(mktemp)
+
+  # Base64 decode the encrypted value and store it in a temporary file
+  echo "${encrypted_value}" | base64 -d > "${temp_base64_decoded}"
 
   # Decrypt using OpenSSL with AES-128-CBC and the provided IV and AES key
-  decrypted_value=$(echo "${base64_decoded}" | openssl enc -aes-128-cbc -d -K "${AES_KEY}" -iv "${iv}" 2>/dev/null)
-
-  echo "Decrypt: ${decrypted_value}"
+  openssl enc -aes-128-cbc -d -K "${AES_KEY}" -iv "${iv}" -in "${temp_base64_decoded}" -out "${temp_decrypted_value}" 2>/dev/null
 
   if [ $? -ne 0 ]; then
     echo "Error: Failed to decrypt the secret. Please check the key, IV, or encrypted data."
+    rm -f "${temp_base64_decoded}" "${temp_decrypted_value}"
     return 1
   fi
+
+  # Read the decrypted value
+  decrypted_value=$(cat "${temp_decrypted_value}")
+
+  # Clean up temporary files
+  rm -f "${temp_base64_decoded}" "${temp_decrypted_value}"
 
   echo "${decrypted_value}"
 }
