@@ -106,7 +106,7 @@ process_environment() {
           echo "Processing ${CONFIG_FILE} to create ${ENV_FILE}"
 
           # Convert config.yml to .env format
-          cp "./${CONFIG_FILE}" "./${ENV_FILE}"
+          cp "${CONFIG_FILE}" "${ENV_FILE}"
 
           if [ ! -f "${ENV_FILE}" ]; then
             echo ".env is not a file. Please create a valid .env file."
@@ -126,7 +126,7 @@ process_environment() {
           ls -la "${ENV}/${DIR}"
 
           mkdir -p "/deploy/env/${ENV}/${DIR}"
-          cp "${ENV_FILE}" "/deploy/env/${ENV_FILE}"
+          cp "${ENV_FILE}" "/deploy/env/${ENV}/${DIR}/.env"
 
           docker-compose -f "${ENV}/${DIR}/release.yml" down
           docker-compose -f "${ENV}/${DIR}/release.yml" up --build -d
