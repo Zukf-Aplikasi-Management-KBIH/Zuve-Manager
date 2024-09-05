@@ -97,6 +97,8 @@ process_environment() {
             exit 1
           fi
 
+          echo "" >> "${ENV_FILE}"
+
           if [ -f "${SECRETS_FILE}" ]; then
             echo "Found ${SECRETS_FILE}, decrypting and appending secrets..."
             process_secrets_from_file "${SECRETS_FILE}" "${ENV_FILE}"
