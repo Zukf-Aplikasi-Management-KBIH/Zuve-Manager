@@ -3,20 +3,6 @@
 # Define environment directories
 ENVIRONMENTS="development production"
 
-# Function to preprocess config.yml and create .env before running release
-preprocess_config() {
-    CONFIG_FILE=$1
-    ENV_FILE=$2
-
-    echo "Processing ${CONFIG_FILE} to create ${ENV_FILE}"
-
-    # Convert config.yml to .env format
-    touch "${ENV_FILE}"
-    cat "${CONFIG_FILE}" > "${ENV_FILE}"
-    sleep 1
-    echo "cat ${ENV_FILE}"
-}
-
 # Function to process a specific environment
 process_environment() {
     ENV=$1
@@ -41,14 +27,12 @@ process_environment() {
           CONFIG_FILE="${ENV}/${DIR}/config.yml"
           ENV_FILE="${ENV}/${DIR}/.env"
 
-#          preprocess_config "${CONFIG_FILE}" "${ENV_FILE}"
-
           echo "Processing ${CONFIG_FILE} to create ${ENV_FILE}"
 
           # Convert config.yml to .env format
           touch "${ENV_FILE}"
           cat "${CONFIG_FILE}" > "${ENV_FILE}"
-          sleep 1
+          sleep 5
           echo "File content:"
           cat "${ENV_FILE}"
 
@@ -66,6 +50,9 @@ process_environment() {
             echo "No changes detected in ${DIR}/release.yml or ${DIR}/config.yml"
         fi
     done
+
+    echo "*"
+    echo "*"
 }
 
 # Process each environment
