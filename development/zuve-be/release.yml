@@ -1,12 +1,12 @@
 services:
   ######
   zuve-be:
-    image: docker-reg.c1.zukff.com/zuve/zuve-be:9ce5fec37d54b3a4127c3c21fd1eee530c4fd531-31
+    image: docker-reg.c1.zukff.com/zuve/zuve-be:a877cdcd905e418519524fc4bb821a65439e6cdf-27
     container_name: zuve-be
     networks:
       - internal-ring
     volumes:
-      - /root/drone/deploy/e:/release
+      - /root/drone/deploy/e/development/zuve-be/.env:/app/.env
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.zuve-be.rule=Host(`zuve-be.c1.apps.zukff.com`)"
