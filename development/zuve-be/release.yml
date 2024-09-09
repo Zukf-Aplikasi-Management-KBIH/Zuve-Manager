@@ -13,7 +13,7 @@ services:
       - "traefik.http.routers.zuve-be.tls=true"
       - "traefik.http.routers.zuve-be.tls.certresolver=myresolver"
       - "traefik.http.services.zuve-be.loadbalancer.server.port=9090"  # Adjust port if necessary
-
+      - "loki.job=zuve-be"
 networks:
   internal-ring:
     external: true
