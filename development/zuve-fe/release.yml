@@ -1,0 +1,19 @@
+services:
+  zuve-be:
+    image: docker-reg.c1.zukff.com/zuve/zuve-fe:e0a19b3b18ec2838c6ee79b9fa3a118730ce3ab3-3
+    container_name: zuve-fe
+    networks:
+      - internal-ring
+    volumes:
+      - ${SECRET_PATH}/development/zuve-fe/.env:/app/.env
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.zuve-be.rule=Host(`zuve-fe.c1.apps.zukff.com`)"
+      - "traefik.http.routers.zuve-be.entrypoints=websecure"
+      - "traefik.http.routers.zuve-be.tls=true"
+      - "traefik.http.routers.zuve-be.tls.certresolver=myresolver"
+      - "traefik.http.services.zuve-be.loadbalancer.server.port=9090"  # Adjust port if necessary
+      - "loki.job=zuve-fe"
+networks:
+  internal-ring:
+    external: true
