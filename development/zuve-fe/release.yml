@@ -1,6 +1,6 @@
 services:
   zuve-fe:
-    image: docker-reg.c1.zukff.com/zuve/zuve-fe:3708cc54d71660aa22702cb76999743baee380fc-7
+    image: docker-reg.c1.zukff.com/zuve/zuve-fe:ce2fa88bbdab228eb40c5a00e22f10633a5741a8-8
     container_name: zuve-fe
     networks:
       - internal-ring
@@ -12,7 +12,7 @@ services:
       - "traefik.http.routers.zuve-fe.entrypoints=websecure"
       - "traefik.http.routers.zuve-fe.tls=true"
       - "traefik.http.routers.zuve-fe.tls.certresolver=myresolver"
-      - "traefik.http.services.zuve-fe.loadbalancer.server.port=80"  # Adjust port if necessary
+      - "traefik.http.services.zuve-fe.loadbalancer.server.port=9090"  # Adjust port if necessary
       - "loki.job=zuve-fe"
 networks:
   internal-ring:
