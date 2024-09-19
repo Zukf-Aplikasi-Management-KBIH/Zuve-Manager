@@ -1,6 +1,6 @@
 services:
   zuve-be:
-    image: docker-reg.c1.zukff.com/zuve/zuve-be:19b78c5abfbde071af1e2964a8b1c3cc6aedb992-68
+    image: docker-reg.c1.zukff.com/zuve/zuve-be:67972a7b55837a06ca641e3ff8f45685949b4270-70
     container_name: zuve-be
     networks:
       - internal-ring
@@ -16,4 +16,5 @@ services:
       - "loki.job=zuve-be"
 networks:
   internal-ring:
+    +
     external: true
