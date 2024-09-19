@@ -16,5 +16,4 @@ services:
       - "loki.job=zuve-be"
 networks:
   internal-ring:
-    +
     external: true
