@@ -1,5 +1,6 @@
 services:
   zuve-be:
+    restart: unless-stopped
     image: docker-reg.c1.zukff.com/zuve/zuve-be:bd0b509a1babdfed7b2fd1e4f2dc2e9d88dd9177-98
     container_name: zuve-be
     networks:
