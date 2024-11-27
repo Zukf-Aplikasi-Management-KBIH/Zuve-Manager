@@ -1,6 +1,6 @@
 services:
   zuve-fe:
-    image: docker-reg.c1.zukff.com/zuve/zuve-fe:a1dfee9a3a22ff3258d844b43dd578c6cf18adda-225
+    image: docker-reg.c1.zukff.com/zuve/zuve-fe:8713b2417f4cd4443e4c7d6cd4902b7761b9492b-231
     container_name: zuve-fe
     networks:
       - internal-ring
