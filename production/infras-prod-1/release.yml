@@ -12,10 +12,10 @@ services:
       - ./appdata/postgres:/var/lib/postgresql-prod/data
     labels:
       - "traefik.enable=true"
-      - "traefik.tcp.routers.pgsql.rule=HostSNI(`*`)"
-      - "traefik.tcp.routers.pgsql.entryPoints=pgsql"
-      - "traefik.tcp.routers.pgsql.service=pgsql"
-      - "traefik.tcp.services.pgsql.loadbalancer.server.port=5433"
+      - "traefik.tcp.routers.pgsqlprod1.rule=HostSNI(`*`)"
+      - "traefik.tcp.routers.pgsqlprod1.entryPoints=pgsqlprod1"
+      - "traefik.tcp.routers.pgsqlprod1.service=pgsqlprod1"
+      - "traefik.tcp.services.pgsqlprod1.loadbalancer.server.port=5433"
   redis:
     image: redis
     restart: always
@@ -27,10 +27,10 @@ services:
       - ./appdata/redis:/data
     labels:
       - "traefik.enable=true"
-      - "traefik.tcp.routers.redis.rule=HostSNI(`*`)"
-      - "traefik.tcp.routers.redis.entryPoints=redis"
-      - "traefik.tcp.routers.redis.service=redis"
-      - "traefik.tcp.services.redis.loadbalancer.server.port=6380"
+      - "traefik.tcp.routers.redisprod1.rule=HostSNI(`*`)"
+      - "traefik.tcp.routers.redisprod1.entryPoints=redisprod1"
+      - "traefik.tcp.routers.redisprod1.service=redisprod1"
+      - "traefik.tcp.services.redisprod1.loadbalancer.server.port=6380"
 
 networks:
   internal-ring:
