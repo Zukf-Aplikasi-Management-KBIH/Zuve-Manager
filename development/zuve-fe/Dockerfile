@@ -9,7 +9,7 @@ FROM node:${NODE_VERSION} as builder
 
 WORKDIR /app
 
-COPY --from=prereq package*.json .
+COPY --from=prereq package*.json ./
 
 RUN npm install --legacy-peer-deps
 
