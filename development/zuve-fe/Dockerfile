@@ -7,7 +7,9 @@ COPY .env .env
 # Builder
 FROM node:${NODE_VERSION} as builder
 
-COPY --from=prereq . .
+WORKDIR app
+
+COPY --from=prereq . /app
 
 RUN ls -a
 
