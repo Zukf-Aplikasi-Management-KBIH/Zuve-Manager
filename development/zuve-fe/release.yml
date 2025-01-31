@@ -21,7 +21,6 @@ services:
       - "traefik.http.services.zuve-fe.loadbalancer.server.port=9090"  # Adjust port if necessary
       - "loki.job=zuve-fe"
 
-
 networks:
   internal-ring:
     external: true
