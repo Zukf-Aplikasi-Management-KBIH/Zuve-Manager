@@ -117,7 +117,7 @@ process_environment() {
           cp "${ENV_FILE}" "/deploy/env/${ENV}/${DIR}/.env"
 
           docker-compose -f "${ENV}/${DIR}/release.yml" down
-          docker-compose -f "${ENV}/${DIR}/release.yml" up --build -d
+          docker-compose -f "${ENV}/${DIR}/release.yml" up --build --no-cache -d
         else
             echo "No changes detected in ${DIR}/release.yml or ${DIR}/config.yml"
         fi
