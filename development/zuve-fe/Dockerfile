@@ -1,18 +1,32 @@
 ARG IMG_VER
-FROM docker-reg.c1.zukff.com/zuve/zuve-fe:$IMG_VER
-COPY .env .env
-RUN ls -a
+ARG NODE_VERSION=18.17.1-buster
 
+FROM docker-reg.c1.zukff.com/zuve/zuve-fe:$IMG_VER as prereq
+
+COPY .env .env
+
+# Builder
+FROM node:${NODE_VERSION} as builder
+
+WORKDIR /app
+
+COPY --from=prereq package*.json .
+
+RUN npm install --legacy-peer-deps
+
+COPY --from=prereq . .
+
+RUN npm run build
 
 # Dist
-# FROM nginx:stable-alpine-perl AS production
-# # RUN npm run build
-# ENV TZ=Asia/Jakarta
+FROM nginx:stable-alpine-perl AS production
 
-# RUN rm -rf /usr/share/nginx/html/*
+ENV TZ=Asia/Jakarta
 
-# COPY --from=builder /app/build /usr/share/nginx/html
+RUN rm -rf /usr/share/nginx/html/*
 
-# COPY nginx.conf /etc/nginx/nginx.conf
+COPY --from=builder /app/build /usr/share/nginx/html
 
-# CMD ["nginx", "-g", "daemon off;"]
+COPY nginx.conf /etc/nginx/nginx.conf
+
+CMD ["nginx", "-g", "daemon off;"]
