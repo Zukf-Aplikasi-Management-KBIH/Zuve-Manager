@@ -2,7 +2,6 @@ version: '3.4'
 
 services:
   zuve-fe:
-    context: .
     dockerfile: Dockerfile
     environment: 
       IMG_VER: "8b8fe3dde05ba3c91838e5bcd2c0eab24b2a27a2-269"
