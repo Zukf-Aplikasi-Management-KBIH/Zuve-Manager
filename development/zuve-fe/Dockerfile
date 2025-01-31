@@ -1,5 +1,6 @@
 ARG IMG_VER
 FROM docker-reg.c1.zukff.com/zuve/zuve-fe:$IMG_VER
+COPY ./app/.env ./.env
 RUN ls -a
 
 
