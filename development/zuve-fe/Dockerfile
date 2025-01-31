@@ -2,6 +2,7 @@ ARG IMG_VER
 ARG NODE_VERSION=18.17.1-buster
 
 FROM docker-reg.c1.zukff.com/zuve/zuve-fe:$IMG_VER as prereq
+RUN ls -a .
 COPY .env .env
 
 # Builder
