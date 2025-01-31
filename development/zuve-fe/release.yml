@@ -23,7 +23,6 @@ services:
 
 
 
-      
 networks:
   internal-ring:
     external: true
