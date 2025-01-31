@@ -9,11 +9,11 @@ services:
       - ${SECRET_PATH}/production/zuve-be/.env:/app/.env
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.zuve-be.rule=Host(`api.backoffice.kbihu-safara.com`)"
-      - "traefik.http.routers.zuve-be.entrypoints=websecure"
-      - "traefik.http.routers.zuve-be.tls=true"
-      - "traefik.http.routers.zuve-be.tls.certresolver=myresolver"
-      - "traefik.http.services.zuve-be.loadbalancer.server.port=9090"  # Adjust port if necessary
+      - "traefik.http.routers.zuve-be-prod.rule=Host(`api.backoffice.kbihu-safara.com`)"
+      - "traefik.http.routers.zuve-be-prod.entrypoints=websecure"
+      - "traefik.http.routers.zuve-be-prod.tls=true"
+      - "traefik.http.routers.zuve-be-prod.tls.certresolver=myresolver"
+      - "traefik.http.services.zuve-be-prod.loadbalancer.server.port=9090"  # Adjust port if necessary
       - "loki.job=zuve-be-prod"
 networks:
   internal-ring:
