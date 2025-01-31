@@ -1,7 +1,7 @@
 services:
   zuve-be:
     restart: on-failure:3
-    image: docker-reg.c1.zukff.com/zuve/zuve-be:b5fd0d20a2a5d1de2e639b0bd59b37a5f3fb6e47-128
+    image: docker-reg.c1.zukff.com/zuve/zuve-be:269817098317db93fb310bd94a3ebb853c1cfd2a-130
     container_name: zuve-be
     networks:
       - internal-ring
