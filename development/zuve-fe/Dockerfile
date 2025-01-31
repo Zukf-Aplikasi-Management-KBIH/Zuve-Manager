@@ -11,6 +11,8 @@ WORKDIR /app
 
 COPY --from=prereq package*.json ./
 
+RUN ls -a
+
 RUN npm install --legacy-peer-deps
 
 COPY --from=prereq . .
