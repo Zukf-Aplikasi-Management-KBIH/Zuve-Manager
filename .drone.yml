@@ -13,6 +13,12 @@ steps:
         from_secret: secret_path
       ENV_SECRET:
         from_secret: env_secret
+      PG_USER:
+        from_secret: pg_user
+      PG_PASSWORD:
+        from_secret: pg_password
+      REDIS_PASSWORD:
+        from_secret: redis_password
     volumes:
       - name: dockersock
         path: /var/run/docker.sock
