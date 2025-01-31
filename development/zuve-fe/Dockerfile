@@ -11,7 +11,7 @@ FROM node:${NODE_VERSION} as builder
 
 WORKDIR /app
 
-COPY --from=prereq /app .  # Copy necessary files from prereq stage
+COPY --from=prereq . . # Copy necessary files from prereq stage
 
 RUN ls -a /app  # Verify the correct files are copied
 
