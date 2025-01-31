@@ -8,7 +8,7 @@ COPY .env .env
 
 RUN npm install --legacy-peer-deps
 
-COPY --from=prereq . ./
+# COPY --from=prereq . ./
 
 RUN npm run build
 
