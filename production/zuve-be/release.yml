@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   zuve-be:
-    image: docker-reg.c1.zukff.com/zuve/zuve-be:a877cdcd905e418519524fc4bb821a65439e6cdf-27
+    image: docker-reg.c1.zukff.com/zuve/zuve-be:febe6518cf079d77df94dd96224100518c21da7c-121
     container_name: zuve-be
     networks:
       - internal-ring
@@ -10,7 +10,7 @@ services:
       - .env
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.zuve-be.rule=Host(`zuve-be.c1.apps.zukff.com`)"
+      - "traefik.http.routers.zuve-be.rule=Host(`api.backoffice.kbihu-safara.com`)"
       - "traefik.http.routers.zuve-be.entrypoints=websecure"
       - "traefik.http.routers.zuve-be.tls=true"
       - "traefik.http.routers.zuve-be.tls.certresolver=myresolver"
