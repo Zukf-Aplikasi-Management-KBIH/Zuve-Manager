@@ -1,5 +1,5 @@
 ARG IMG_VER
-FROM docker-reg.c1.zukff.com/zuve/zuve-fe:$IMG_VER as builder
+FROM docker-reg.c1.zukff.com/zuve/zuve-fe:$IMG_VER
 RUN ls -a
 
 
