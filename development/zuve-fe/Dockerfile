@@ -7,15 +7,12 @@ COPY .env .env
 # Builder
 FROM node:${NODE_VERSION} as builder
 
-WORKDIR /app
-
-COPY --from=prereq package*.json ./
+COPY --from=prereq . .
 
 RUN ls -a
 
 RUN npm install --legacy-peer-deps
 
-COPY --from=prereq . .
 
 RUN npm run build
 
