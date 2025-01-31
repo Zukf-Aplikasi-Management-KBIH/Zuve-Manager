@@ -22,7 +22,6 @@ services:
       - "loki.job=zuve-fe"
 
 
-
 networks:
   internal-ring:
     external: true
