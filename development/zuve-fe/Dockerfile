@@ -13,6 +13,8 @@ COPY --from=prereq . /app
 
 RUN ls -a
 
+RUN ls -a /app
+
 RUN npm install --legacy-peer-deps
 
 
