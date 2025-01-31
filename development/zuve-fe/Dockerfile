@@ -11,11 +11,13 @@ FROM node:${NODE_VERSION} as builder
 
 WORKDIR /app
 
-COPY --from=prereq . . # Copy necessary files from prereq stage
+COPY --from=prereq package*.json ./
 
 RUN ls -a /app  # Verify the correct files are copied
 
 RUN npm install --legacy-peer-deps
+
+COPY --from=prereq . ./
 
 RUN npm run build
 
