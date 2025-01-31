@@ -1,21 +1,20 @@
-version: '3.8'
-
 services:
-  zuve-be:
+  zuve-be-prod:
+    restart: on-failure:3
     image: docker-reg.c1.zukff.com/zuve/zuve-be:febe6518cf079d77df94dd96224100518c21da7c-121
     container_name: zuve-be
     networks:
       - internal-ring
-    env_file:
-      - .env
+    volumes:
+      - ${SECRET_PATH}/development/zuve-be/.env:/app/.env
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.zuve-be.rule=Host(`api.backoffice.kbihu-safara.com`)"
       - "traefik.http.routers.zuve-be.entrypoints=websecure"
       - "traefik.http.routers.zuve-be.tls=true"
       - "traefik.http.routers.zuve-be.tls.certresolver=myresolver"
-      - "traefik.http.services.zuve-be.loadbalancer.server.port=80"  # Adjust port if necessary
-
+      - "traefik.http.services.zuve-be.loadbalancer.server.port=9090"  # Adjust port if necessary
+      - "loki.job=zuve-be-prod"
 networks:
   internal-ring:
     external: true
