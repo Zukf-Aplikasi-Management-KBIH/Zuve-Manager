@@ -16,7 +16,6 @@ services:
       - "traefik.tcp.routers.pgsql.entryPoints=pgsql"
       - "traefik.tcp.routers.pgsql.service=pgsql"
       - "traefik.tcp.services.pgsql.loadbalancer.server.port=5433"
-
   redis:
     image: redis
     restart: always
