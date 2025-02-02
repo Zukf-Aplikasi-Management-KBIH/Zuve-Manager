@@ -35,6 +35,8 @@ services:
       - "traefik.tcp.routers.redisprod1.rule=HostSNI(`redis.infras.kbihu-safara.com`)"
       - "traefik.tcp.routers.redisprod1.entryPoints=redisprod1"
       - "traefik.tcp.routers.redisprod1.service=redisprod1"
+      - "traefik.tcp.routers.redisprod1.tls=true"
+      - "traefik.tcp.routers.redisprod1.tls.certresolver=myresolver"
       - "traefik.tcp.services.redisprod1.loadbalancer.server.port=6379"
     ports:
       - "6380:6379"
