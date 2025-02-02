@@ -8,22 +8,17 @@ services:
       - "NATS_HTTP_PORT=8222"   # Enable HTTP for web dashboard
     labels:
       - "traefik.enable=true"
-#      - "traefik.http.routers.nats.rule=Host(`nats.c1.apps.zukff.com`)"  # NATS hostname rule
-#      - "traefik.http.routers.nats.entrypoints=websecure"  # Use secure entrypoint
-#      - "traefik.http.routers.nats.tls=true"  # Enable TLS for NATS
-#      - "traefik.http.routers.nats.tls.certresolver=myresolver"  # Specify certresolver
-#      - "traefik.http.services.nats.loadbalancer.server.port=4222"  # NATS port for Traefik
+      - "traefik.tcp.routers.nats.rule=HostSNI(`*`)"
+      - "traefik.tcp.routers.nats.entryPoints=natsdev"
+      - "traefik.tcp.routers.nats.service=natsdev"
+      - "traefik.tcp.services.nats.loadbalancer.server.port=4222"
+
       - "traefik.http.routers.nats-dashboard.rule=Host(`nats-dashboard.c1.apps.zukff.com`)"  # NATS Dashboard hostname rule
       - "traefik.http.routers.nats-dashboard.entrypoints=websecure"  # Use secure entrypoint for dashboard
       - "traefik.http.routers.nats-dashboard.tls=true"  # Enable TLS for the dashboard
       - "traefik.http.routers.nats-dashboard.tls.certresolver=myresolver"  # Specify certresolver
       - "traefik.http.services.nats-dashboard.loadbalancer.server.port=8222"  # Web dashboard port
       - "loki.job=nats"
-
-    ports:
-      - "4222:4222"  # Expose NATS client port to the host
-      - "6222:6222"  # Expose NATS route port to the host
-      - "8222:8222"  # Expose NATS dashboard port to the host
 
 networks:
   internal-ring:
