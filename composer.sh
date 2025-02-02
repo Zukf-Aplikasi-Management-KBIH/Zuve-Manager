@@ -117,8 +117,7 @@ process_environment() {
           cp "${ENV_FILE}" "/deploy/env/${ENV}/${DIR}/.env"
 
           docker-compose -f "${ENV}/${DIR}/release.yml" down
-          docker-compose -f "${ENV}/${DIR}/release.yml" build --memory=2048m
-          docker-compose -f "${ENV}/${DIR}/release.yml" up --force-recreate --renew-anon-volumes -d
+          docker-compose -f "${ENV}/${DIR}/release.yml" up --build --force-recreate --renew-anon-volumes -d
         else
             echo "No changes detected in ${DIR}/release.yml or ${DIR}/config.yml"
         fi
