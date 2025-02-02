@@ -6,7 +6,7 @@ services:
       - internal-ring
     env_file:
       - ./.env
-    command: nats-server -p 4222 --user "${NATS_USER}" --pass "${NATS_PASSWORD}"
+    command: --user "${NATS_USER}" --pass "${NATS_PASSWORD}"
     labels:
       - "traefik.enable=true"
       - "traefik.tcp.routers.natsprod.rule=HostSNI(`*`)"
