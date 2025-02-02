@@ -19,7 +19,6 @@ services:
       - "traefik.http.routers.nats-dashboard.tls.certresolver=myresolver"  # Specify certresolver
       - "traefik.http.services.nats-dashboard.loadbalancer.server.port=8222"  # Web dashboard port
       - "loki.job=nats"
-
 networks:
   internal-ring:
     external: true

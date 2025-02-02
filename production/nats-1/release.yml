@@ -1,5 +1,5 @@
 services:
-  nats:
+  nats-prod:
     image: nats:latest
     container_name: nats-server-prod
     networks:
