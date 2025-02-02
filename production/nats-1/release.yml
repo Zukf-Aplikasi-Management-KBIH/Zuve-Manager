@@ -1,0 +1,27 @@
+services:
+  nats:
+    image: nats:latest
+    container_name: nats-server-prod
+    networks:
+      - internal-ring
+    env_file:
+      - ./.env
+    labels:
+      - "traefik.enable=true"
+      - "traefik.tcp.routers.natsprod.rule=HostSNI(`*`)"
+      - "traefik.tcp.routers.natsprod.entryPoints=natsprod"
+      - "traefik.tcp.routers.natsprod.service=nats"
+      - "traefik.tcp.services.natsprod.loadbalancer.server.port=4222"
+
+      - "traefik.http.routers.natsprod-dashboard.rule=Host(`nats-dashboard.c1.apps.zukff.com`)"  # NATS Dashboard hostname rule
+      - "traefik.http.routers.natsprod-dashboard.entrypoints=websecure"  # Use secure entrypoint for dashboard
+      - "traefik.http.routers.natsprod-dashboard.tls=true"  # Enable TLS for the dashboard
+      - "traefik.http.routers.natsprod-dashboard.tls.certresolver=myresolver"  # Specify certresolver
+      - "traefik.http.services.natsprod-dashboard.loadbalancer.server.port=8222"  # Web dashboard port
+      - "loki.job=nats-prod"
+    ports:
+      - "4223:4222"
+      - "8223:8222"
+networks:
+  internal-ring:
+    external: true
