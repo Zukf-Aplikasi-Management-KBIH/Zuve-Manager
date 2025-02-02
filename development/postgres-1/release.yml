@@ -11,9 +11,11 @@ services:
       - /root/docker-compose/storage-infras/appdata/postgres:/var/lib/postgresql/data
     labels:
       - "traefik.enable=true"
-      - "traefik.tcp.routers.pgsql.rule=HostSNI(`*`)"
+      - "traefik.tcp.routers.pgsql.rule=HostSNI(`pg.storage.c1.zukff.com`)"
       - "traefik.tcp.routers.pgsql.entryPoints=pgsql"
       - "traefik.tcp.routers.pgsql.service=pgsql"
+      - "traefik.tcp.routers.pgsql.tls=true"
+      - "traefik.tcp.routers.pgsql.tls.certresolver=myresolver"
       - "traefik.tcp.services.pgsql.loadbalancer.server.port=5432"
 
 networks:
