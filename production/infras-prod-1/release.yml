@@ -12,7 +12,7 @@ services:
       - ./appdata/postgres:/var/lib/postgresql-prod/data
     labels:
       - "traefik.enable=true"
-      - "traefik.tcp.routers.pgsqlprod1.rule=HostSNI(`*`)"
+      - "traefik.tcp.routers.pgsqlprod1.rule=HostSNI(`postgres.infras.kbihu-safara.com`)"
       - "traefik.tcp.routers.pgsqlprod1.entryPoints=pgsqlprod1"
       - "traefik.tcp.routers.pgsqlprod1.service=pgsqlprod1"
       - "traefik.tcp.services.pgsqlprod1.loadbalancer.server.port=5432"
