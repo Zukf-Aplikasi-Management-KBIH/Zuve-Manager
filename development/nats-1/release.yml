@@ -17,9 +17,11 @@ services:
       - "traefik.http.routers.nats-dashboard.entrypoints=websecure"  # Use secure entrypoint for dashboard
       - "traefik.http.routers.nats-dashboard.tls=true"  # Enable TLS for the dashboard
       - "traefik.http.services.nats-dashboard.loadbalancer.server.port=8222"  # Web dashboard port
-    expose:
-      - "4222"  # Expose the NATS port (internally)
-      - "8222"  # Expose the NATS web dashboard port (internally)
+      - "loki.job=nats"
+    ports:
+      - "4222:4222"  # Expose NATS client port to the host
+      - "6222:6222"  # Expose NATS route port to the host
+      - "8222:8222"  # Expose NATS dashboard port to the host
 
 networks:
   internal-ring:
