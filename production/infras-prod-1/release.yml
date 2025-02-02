@@ -15,7 +15,8 @@ services:
       - "traefik.tcp.routers.pgsqlprod1.rule=HostSNI(`*`)"
       - "traefik.tcp.routers.pgsqlprod1.entryPoints=pgsqlprod1"
       - "traefik.tcp.routers.pgsqlprod1.service=pgsqlprod1"
-      - "traefik.tcp.services.pgsqlprod1.loadbalancer.server.port=5433"
+      - "traefik.tcp.services.pgsqlprod1.loadbalancer.server.port=5432"
+
   redis:
     image: redis
     restart: always
@@ -30,7 +31,7 @@ services:
       - "traefik.tcp.routers.redisprod1.rule=HostSNI(`*`)"
       - "traefik.tcp.routers.redisprod1.entryPoints=redisprod1"
       - "traefik.tcp.routers.redisprod1.service=redisprod1"
-      - "traefik.tcp.services.redisprod1.loadbalancer.server.port=6380"
+      - "traefik.tcp.services.redisprod1.loadbalancer.server.port=6379"
 
 networks:
   internal-ring:
