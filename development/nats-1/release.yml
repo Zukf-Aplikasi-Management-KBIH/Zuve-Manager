@@ -10,7 +10,7 @@ services:
       - "traefik.enable=true"
       - "traefik.tcp.routers.nats.rule=HostSNI(`*`)"
       - "traefik.tcp.routers.nats.entryPoints=natsdev"
-      - "traefik.tcp.routers.nats.service=natsdev"
+      - "traefik.tcp.routers.nats.service=nats"
       - "traefik.tcp.services.nats.loadbalancer.server.port=4222"
 
       - "traefik.http.routers.nats-dashboard.rule=Host(`nats-dashboard.c1.apps.zukff.com`)"  # NATS Dashboard hostname rule
