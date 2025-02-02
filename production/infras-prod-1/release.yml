@@ -9,7 +9,7 @@ services:
     networks:
       - internal-ring
     volumes:
-      - /opt/programd/postgresql-prod-1/postgres:/var/lib/postgresql-prod/data
+      - /opt/programd/postgresql-prod-1/postgres:/var/lib/postgresql/data
     labels:
       - "traefik.enable=true"
       - "traefik.tcp.routers.pgsqlprod1.rule=HostSNI(`postgres.infras.kbihu-safara.com`)"
