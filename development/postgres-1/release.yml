@@ -17,8 +17,6 @@ services:
       - "traefik.tcp.routers.pgsql.tls=true"
       - "traefik.tcp.routers.pgsql.tls.certresolver=myresolver"
       - "traefik.tcp.services.pgsql.loadbalancer.server.port=5432"
-    ports:
-      - "5432:5432"
 
 networks:
   internal-ring:
