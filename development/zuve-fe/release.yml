@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args: 
-        IMG_VER: "93ca696aa0320ab87c376045e219128dc741d17f-280"
+        IMG_VER: "969aa45edef18d3b6f2e8383461d8c044ec63176-281"
     container_name: zuve-fe
     networks:
       - internal-ring
