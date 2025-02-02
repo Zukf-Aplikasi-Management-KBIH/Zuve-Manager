@@ -4,8 +4,9 @@ services:
     container_name: nats-server
     networks:
       - internal-ring
-    environment:
-      - "NATS_HTTP_PORT=8222"   # Enable HTTP for web dashboard
+    env_file:
+      - ./.env
+    command: --user "${NATS_USER}" --pass "${NATS_PASSWORD}"
     labels:
       - "traefik.enable=true"
       - "traefik.tcp.routers.nats.rule=HostSNI(`*`)"
