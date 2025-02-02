@@ -16,6 +16,8 @@ services:
       - "traefik.tcp.routers.pgsqlprod1.entryPoints=pgsqlprod1"
       - "traefik.tcp.routers.pgsqlprod1.service=pgsqlprod1"
       - "traefik.tcp.services.pgsqlprod1.loadbalancer.server.port=5432"
+    ports:
+      - "5433:5432"
 
   redis:
     image: redis
