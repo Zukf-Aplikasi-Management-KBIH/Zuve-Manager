@@ -14,8 +14,7 @@ services:
       - "traefik.http.routers.nats.tls.certresolver=myresolver"  # Specify certresolver
       - "traefik.http.services.nats.loadbalancer.server.port=4222"  # NATS port for Traefik
       - "traefik.http.routers.nats-dashboard.rule=Host(`nats-dashboard.c1.apps.zukff.com`)"  # NATS Dashboard hostname rule
-      - "traefik.http.routers.nats-dashboard.entrypoints=websecure"  # Use secure entrypoint for dashboard
-      - "traefik.http.routers.nats-dashboard.tls=true"  # Enable TLS for the dashboard
+      - "traefik.http.routers.nats-dashboard.entrypoints=web"  # Use secure entrypoint for dashboard
       - "traefik.http.services.nats-dashboard.loadbalancer.server.port=8222"  # Web dashboard port
       - "loki.job=nats"
     ports:
