@@ -113,7 +113,7 @@ process_environment() {
           ls -la "${ENV}/${DIR}"
 
           mkdir -p "/deploy/env/${ENV}/${DIR}"
-          rm "/deploy/env/${ENV}/${DIR}/.env"
+          rm -rf "/deploy/env/${ENV}/${DIR}/.env"
           cp "${ENV_FILE}" "/deploy/env/${ENV}/${DIR}/.env"
 
           docker-compose -f "${ENV}/${DIR}/release.yml" down
