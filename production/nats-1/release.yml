@@ -14,7 +14,7 @@ services:
       - "traefik.tcp.routers.natsprod.service=nats"
       - "traefik.tcp.services.natsprod.loadbalancer.server.port=4222"
 
-      - "traefik.http.routers.natsprod-dashboard.rule=Host(`nats-dashboard.infras.kbihu-safara.com`)"  # NATS Dashboard hostname rule
+      - "traefik.http.routers.natsprod-dashboard.rule=Host(`nats.safara.infras.zukff.com`)"  # NATS Dashboard hostname rule
       - "traefik.http.routers.natsprod-dashboard.entrypoints=websecure"  # Use secure entrypoint for dashboard
       - "traefik.http.routers.natsprod-dashboard.tls=true"  # Enable TLS for the dashboard
       - "traefik.http.routers.natsprod-dashboard.tls.certresolver=myresolver"  # Specify certresolver

@@ -19,6 +19,10 @@ steps:
         from_secret: pg_password
       REDIS_PASSWORD:
         from_secret: redis_password
+      NATS_USER:
+        from_secret: nats_user
+      NATS_PASSWORD:
+        from_secret: nats_password
     volumes:
       - name: dockersock
         path: /var/run/docker.sock
