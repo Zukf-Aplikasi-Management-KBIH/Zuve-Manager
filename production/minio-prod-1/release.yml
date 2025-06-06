@@ -27,5 +27,9 @@ services:
       - "traefik.tcp.routers.minio-s3.tls.certresolver=myresolver"
       - "traefik.tcp.services.minio-s3.loadbalancer.server.port=9000"
 
+networks:
+  internal-ring:
+    external: true
+
 volumes:
   minio-data:
