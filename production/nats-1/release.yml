@@ -9,9 +9,9 @@ services:
     command: --user "${NATS_USER}" --pass "${NATS_PASSWORD}"
     labels:
       - "traefik.enable=true"
-      - "traefik.tcp.routers.natsprod.rule=HostSNI(`*`)"
-      - "traefik.tcp.routers.natsprod.entryPoints=natsprod"
-      - "traefik.tcp.routers.natsprod.service=nats"
+      - "traefik.tcp.routers.natsprod.rule=HostSNI(`nats.safara.infras.zukff.com`)"
+      - "traefik.tcp.routers.natsprod.entrypoints=natsprod"
+      - "traefik.tcp.routers.natsprod.service=natsprod"
       - "traefik.tcp.services.natsprod.loadbalancer.server.port=4222"
 
       - "traefik.http.routers.natsprod-dashboard.rule=Host(`nats.safara.infras.zukff.com`)"  # NATS Dashboard hostname rule
