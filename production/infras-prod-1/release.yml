@@ -12,14 +12,14 @@ services:
       - /opt/programd/postgresql-prod-1/postgres:/var/lib/postgresql/data
     labels:
       - "traefik.enable=true"
-      - "traefik.tcp.routers.pgsqlprod1.rule=HostSNI(`postgres.infras.kbihu-safara.com`)"
+      - "traefik.tcp.routers.pgsqlprod1.rule=HostSNI(`pg.safara.infras.zukff.com`)"
       - "traefik.tcp.routers.pgsqlprod1.entryPoints=pgsqlprod1"
       - "traefik.tcp.routers.pgsqlprod1.service=pgsqlprod1"
       - "traefik.tcp.routers.pgsqlprod1.tls=true"
       - "traefik.tcp.routers.pgsqlprod1.tls.certresolver=myresolver"
       - "traefik.tcp.services.pgsqlprod1.loadbalancer.server.port=5432"
     ports:
-      - "5433:5432"
+      - "5432:5432"
 
   redis:
     image: redis
@@ -32,14 +32,14 @@ services:
       - /opt/programd/redis-prod-1/redis:/data
     labels:
       - "traefik.enable=true"
-      - "traefik.tcp.routers.redisprod1.rule=HostSNI(`redis.infras.kbihu-safara.com`)"
+      - "traefik.tcp.routers.redisprod1.rule=HostSNI(`redis.safara.infras.zukff.com`)"
       - "traefik.tcp.routers.redisprod1.entryPoints=redisprod1"
       - "traefik.tcp.routers.redisprod1.service=redisprod1"
       - "traefik.tcp.routers.redisprod1.tls=true"
       - "traefik.tcp.routers.redisprod1.tls.certresolver=myresolver"
       - "traefik.tcp.services.redisprod1.loadbalancer.server.port=6379"
     ports:
-      - "6380:6379"
+      - "6379:6379"
 
 networks:
   internal-ring:
