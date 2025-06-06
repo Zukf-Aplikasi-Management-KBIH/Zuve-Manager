@@ -22,7 +22,7 @@ services:
       - "traefik.http.services.minio-console.loadbalancer.server.port=9001"
 
       # MinIO S3 API (TCP)
-      - "traefik.tcp.routers.minio-s3.rule=HostSNI(`minio.infras.zukff.com`)"
+      - "traefik.tcp.routers.minio-s3.rule=HostSNI(`minio.safara.infras.zukff.com`)"
       - "traefik.tcp.routers.minio-s3.entrypoints=s3"
       - "traefik.tcp.routers.minio-s3.tls.certresolver=myresolver"
       - "traefik.tcp.services.minio-s3.loadbalancer.server.port=9000"
