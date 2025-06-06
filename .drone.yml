@@ -23,6 +23,10 @@ steps:
         from_secret: nats_user
       NATS_PASSWORD:
         from_secret: nats_password
+      MINIO_USER:
+        from_secret: minio_user
+      MINIO_PASSWORD:
+        from_secret: minio_password
     volumes:
       - name: dockersock
         path: /var/run/docker.sock

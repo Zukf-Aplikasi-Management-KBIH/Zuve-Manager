@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD}
+    volumes:
+      - minio-data:/data
+    networks:
+      - internal-ring
+    labels:
+      - "traefik.enable=true"
+
+      # MinIO Console (Web UI)
+      - "traefik.http.routers.minio-console.rule=Host(`minio.zukff.com`)"
+      - "traefik.http.routers.minio-console.entrypoints=websecure"
+      - "traefik.http.routers.minio-console.tls.certresolver=myresolver"
+      - "traefik.http.services.minio-console.loadbalancer.server.port=9001"
+
+      # MinIO S3 API (TCP)
+      - "traefik.tcp.routers.minio-s3.rule=HostSNI(`minio.infras.zukff.com`)"
+      - "traefik.tcp.routers.minio-s3.entrypoints=s3"
+      - "traefik.tcp.routers.minio-s3.tls.certresolver=myresolver"
+      - "traefik.tcp.services.minio-s3.loadbalancer.server.port=9000"
+
+volumes:
+  minio-data:
